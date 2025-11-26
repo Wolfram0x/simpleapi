@@ -1,0 +1,56 @@
+@UserManagementAPI_HostAddress = http://localhost:5215
+
+### Notes
+// Use the sample tokens from `appsettings.json`: `secret-token-1`, `secret-token-2`.
+
+### 1) Token validation: no Authorization header (expect 401)
+GET {{UserManagementAPI_HostAddress}}/api/users
+
+### 2) Token validation: invalid token (expect 401)
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer invalid-token
+
+### 3) Token validation: valid token (expect 200)
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer secret-token-1
+
+### 4) Create user (valid token)
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Authorization: Bearer secret-token-1
+
+{
+  "name": "John Doe",
+  "email": "jdoe@mail.com"
+}
+
+### 5) Create another user (valid token)
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Authorization: Bearer secret-token-1
+
+{
+  "name": "Jane Smith",
+  "email": "jsmith@mail.com"
+}
+
+### 6) Update user (valid token)
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Content-Type: application/json
+Authorization: Bearer secret-token-1
+
+{
+  "name": "Jane Doe",
+  "email": "jdoe@mail.com"
+}
+
+### 7) Delete user (valid token)
+DELETE {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: Bearer secret-token-1
+
+### 8) Exception handling: trigger an unhandled exception (valid token expected)
+GET {{UserManagementAPI_HostAddress}}/api/users/error
+Authorization: Bearer secret-token-1
+
+### 9) OpenAPI (no token required depending on middleware)
+GET {{UserManagementAPI_HostAddress}}/openapi
